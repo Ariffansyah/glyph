@@ -1,8 +1,5 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
 import { pushSQLiteSchema } from 'drizzle-kit/api'
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { challenges } from '../shared/challenges/catalog'
 import { buildQuiz } from '../shared/quiz/buildQuiz'
 import { buildTrace } from '../shared/trace/buildTrace'
@@ -24,8 +21,7 @@ interface FakeEvent {
 type Handler = (event: FakeEvent) => Promise<unknown>
 
 // Only the Nitro and nuxt-auth-utils globals are faked; handlers, validation, grading and SQLite are real.
-const databaseDir = mkdtempSync(join(tmpdir(), 'glyph-api-'))
-const databaseUrl = `file:${join(databaseDir, 'test.db')}`
+const databaseUrl = ':memory:'
 
 function createError({ statusCode, message }: { statusCode: number, message: string }) {
   return Object.assign(new Error(message), { statusCode })
@@ -92,8 +88,6 @@ async function signedUp(username: string) {
 beforeAll(async () => {
   await (await pushSQLiteSchema(schema, useDb())).apply()
 })
-
-afterAll(() => rmSync(databaseDir, { recursive: true, force: true }))
 
 describe('auth', () => {
   it('registers, refuses a taken name, and signs in only with the right password', async () => {
