@@ -11,10 +11,14 @@ const rows = computed(() => props.dfa.states.map(state => ({
   tone: state === props.frame.state ? 'text-pink' : 'text-ink',
   cells: props.dfa.alphabet.map(symbol => ({
     symbol,
-    target: props.dfa.transitions.find(move => move.from === state && move.symbol === symbol)?.to ?? '-',
+    target: targetOf(state, symbol),
     tone: isTaken(state, symbol) ? 'bg-pink text-canvas' : '',
   })),
 })))
+
+function targetOf(state: string, symbol: string): string {
+  return props.dfa.transitions.find(move => move.from === state && move.symbol === symbol)?.to ?? '-'
+}
 
 function isTaken(state: string, symbol: string): boolean {
   const move = props.frame.transition
