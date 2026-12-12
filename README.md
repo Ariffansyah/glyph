@@ -74,7 +74,7 @@ Buka `http://localhost:3000`. `npm run db:push` membuat tabel di `local.db` (SQL
 | `npm run preview` | Menjalankan hasil build |
 | `npm run db:push` | Menyamakan skema database dengan `server/database/schema.ts` |
 | `npm test` | Unit test mesin, latihan, studi kasus, battle, tantangan, dan validator, serta tes setiap endpoint API dengan SQLite sungguhan (Vitest) |
-| `npm run lint` | ESLint dengan konfigurasi bawaan `@nuxt/eslint` |
+| `npm run lint` | ESLint `@nuxt/eslint`, ditambah batas kompleksitas, kedalaman, dan ukuran fungsi untuk `app/`, `server/`, `shared/` |
 | `npm run typecheck` | Pemeriksaan tipe `vue-tsc` |
 
 ## Variabel lingkungan
