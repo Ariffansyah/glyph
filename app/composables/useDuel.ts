@@ -1,10 +1,11 @@
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 import { findBattle } from '#shared/battles/catalog'
 import { runBattle } from '#shared/battles/evaluate'
 import type { DuelState } from '#shared/types/duel'
 import { navigateTo } from '#imports'
 import { useAction } from './useAction'
 import { useDuelClock } from './useDuelClock'
+import { useInterval } from './useInterval'
 
 const SYNC_MS = 1_500
 
@@ -51,12 +52,7 @@ export function useDuel(initial: DuelState) {
     return ''
   })
 
-  let timer: ReturnType<typeof setInterval> | undefined
-  onMounted(() => {
-    timer = setInterval(sync, SYNC_MS)
-    void sync()
-  })
-  onBeforeUnmount(() => clearInterval(timer))
+  useInterval(sync, SYNC_MS)
 
   return { state, phase, battle, result, source, secondsLeft, progress, ready, offline, pending, failed, message, submit, join, rematch, cancel }
 }

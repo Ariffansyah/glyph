@@ -1,5 +1,6 @@
-import { computed, onBeforeUnmount, onMounted, ref, type Ref, watch } from 'vue'
+import { computed, ref, type Ref, watch } from 'vue'
 import type { DuelPhase, DuelState } from '#shared/types/duel'
+import { useInterval } from './useInterval'
 
 const TICK_MS = 250
 
@@ -17,11 +18,7 @@ export function useDuelClock(state: Readonly<Ref<DuelState>>) {
     return deadline === null ? 0 : Math.max(0, Math.ceil((deadline - clock.value) / 1000))
   })
 
-  let timer: ReturnType<typeof setInterval> | undefined
-  onMounted(() => {
-    timer = setInterval(() => (tick.value = Date.now()), TICK_MS)
-  })
-  onBeforeUnmount(() => clearInterval(timer))
+  useInterval(() => (tick.value = Date.now()), TICK_MS)
 
   return { phase, secondsLeft }
 }

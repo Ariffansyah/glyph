@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import { NuxtLink } from '#components'
 import { battles } from '#shared/battles/catalog'
 import type { DuelLobby } from '#shared/types/duel'
 import { navigateTo, useUserSession } from '#imports'
 import { useAction } from '~/composables/useAction'
+import { useInterval } from '~/composables/useInterval'
 import FormField from '~/components/ui/FormField.vue'
 
 const LOBBY_MS = 5_000
@@ -30,12 +31,7 @@ async function refreshLobby(): Promise<void> {
   waiting.value = (await $fetch<DuelLobby>('/api/duels').catch(() => ({ waiting: 0 }))).waiting
 }
 
-let timer: ReturnType<typeof setInterval> | undefined
-onMounted(() => {
-  void refreshLobby()
-  timer = setInterval(refreshLobby, LOBBY_MS)
-})
-onBeforeUnmount(() => clearInterval(timer))
+useInterval(refreshLobby, LOBBY_MS)
 </script>
 
 <template>
