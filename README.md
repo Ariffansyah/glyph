@@ -58,24 +58,24 @@ Glyph membuat pelajar menjadi algoritmanya: memilih simpul berikutnya, menghitun
 
 ## Menjalankan
 
-Butuh Node.js 22.22+ atau 24.15+ dan pnpm 11 (`corepack enable` memakai versi di `packageManager`).
+Butuh Node.js 22.22+ atau 24.15+ (lihat `.nvmrc`).
 
 ```bash
-pnpm install
-pnpm db:push
-pnpm dev
+npm install
+npm run db:push
+npm run dev
 ```
 
-Buka `http://localhost:3000`. `pnpm db:push` membuat tabel di `local.db` (SQLite lokal). Jalankan lagi setiap kali skema berubah, misalnya setelah menarik versi yang menambahkan tabel `battle_scores`, `duels`, dan `duel_entries`.
+Buka `http://localhost:3000`. `npm run db:push` membuat tabel di `local.db` (SQLite lokal). Jalankan lagi setiap kali skema berubah, misalnya setelah menarik versi yang menambahkan tabel `battle_scores`, `duels`, dan `duel_entries`.
 
 | Perintah | Kegunaan |
 | --- | --- |
-| `pnpm build` | Build produksi ke `.output/` |
-| `pnpm preview` | Menjalankan hasil build |
-| `pnpm db:push` | Menyamakan skema database dengan `server/database/schema.ts` |
-| `pnpm test` | Unit test mesin, latihan, studi kasus, battle, tantangan, dan validator, serta tes setiap endpoint API dengan SQLite sungguhan (Vitest) |
-| `pnpm lint` | ESLint dengan konfigurasi bawaan `@nuxt/eslint` |
-| `pnpm typecheck` | Pemeriksaan tipe `vue-tsc` |
+| `npm run build` | Build produksi ke `.output/` |
+| `npm run preview` | Menjalankan hasil build |
+| `npm run db:push` | Menyamakan skema database dengan `server/database/schema.ts` |
+| `npm test` | Unit test mesin, latihan, studi kasus, battle, tantangan, dan validator, serta tes setiap endpoint API dengan SQLite sungguhan (Vitest) |
+| `npm run lint` | ESLint dengan konfigurasi bawaan `@nuxt/eslint` |
+| `npm run typecheck` | Pemeriksaan tipe `vue-tsc` |
 
 ## Variabel lingkungan
 
@@ -91,7 +91,7 @@ Salin `.env.example` menjadi `.env`. Mode pengembangan berjalan tanpa mengisinya
 ## Deploy gratis ke Vercel
 
 1. Buat database gratis di [Turso](https://turso.tech), lalu catat URL dan token-nya.
-2. Jalankan `pnpm db:push` sekali dengan `NUXT_DATABASE_URL` dan `NUXT_DATABASE_AUTH_TOKEN` milik Turso.
+2. Jalankan `npm run db:push` sekali dengan `NUXT_DATABASE_URL` dan `NUXT_DATABASE_AUTH_TOKEN` milik Turso.
 3. Impor repositori ke Vercel. Nuxt terdeteksi otomatis.
 4. Isi variabel lingkungan di atas pada pengaturan proyek Vercel, termasuk `NUXT_PUBLIC_SITE_URL` dengan domain produksi, lalu deploy.
 
