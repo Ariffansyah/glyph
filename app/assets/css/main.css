@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #1a161a;
+  --color-surface: #221c22;
+  --color-line: #3a3039;
+  --color-line-strong: #786573;
+  --color-ink: #f6eef4;
+  --color-mute: #b9a9b5;
+  --color-pink: #ff79c6;
+  --color-pink-dark: #c2478f;
+  --color-blush: #ffafd7;
+  --color-ok: #8fe3b4;
+  --color-bad: #ff8389;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-pixel: "Silkscreen", "IBM Plex Mono", monospace;
+}
+
+@utility chamfer {
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  button:enabled,
+  label,
+  select:enabled {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blush);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-line bg-surface p-4;
+  }
+
+  .panel-title {
+    @apply text-base font-semibold text-ink;
+  }
+
+  .heading-lg {
+    @apply text-2xl leading-snug font-semibold text-ink;
+  }
+
+  .heading-xl {
+    @apply text-3xl leading-tight font-semibold tracking-tight text-ink;
+  }
+
+  .subhead {
+    @apply text-sm font-semibold text-ink;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-line-strong bg-canvas px-3 py-2 font-mono text-sm text-ink transition-colors hover:border-mute;
+  }
+
+  .control {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-line-strong px-3 text-sm font-semibold text-ink transition-colors hover:border-blush hover:text-blush active:bg-line disabled:opacity-40 disabled:hover:border-line-strong disabled:hover:text-ink;
+  }
+
+}
+
+@keyframes glyph-pop {
+  45% {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes edge-draw-forward {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes edge-draw-reverse {
+  from {
+    stroke-dashoffset: -1;
+  }
+}
+
+.glyph-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glyph-pop 320ms ease-out;
+}
+
+.edge-draw-forward,
+.edge-draw-reverse {
+  stroke-dasharray: 1;
+  animation: 420ms ease-out both;
+}
+
+.edge-draw-forward {
+  animation-name: edge-draw-forward;
+}
+
+.edge-draw-reverse {
+  animation-name: edge-draw-reverse;
+}
+
+.queue-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.queue-enter-active,
+.queue-move {
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+
+  .pixel-loop > img {
+    animation: none !important;
+  }
+}
+
+@layer components {
+  .data-table {
+    @apply w-full border-collapse font-mono text-sm;
+  }
+
+  .data-table th,
+  .data-table td {
+    @apply border-b border-line py-1.5 pr-2 text-left;
+  }
+
+  .data-table thead th {
+    @apply text-xs font-normal text-mute;
+  }
+
+  .data-table tbody th {
+    @apply font-semibold;
+  }
+}
+
+@layer components {
+  .control-primary {
+    @apply border-pink bg-pink text-canvas hover:border-blush hover:bg-blush hover:text-canvas;
+  }
+
+  .nav-link {
+    @apply relative inline-flex min-h-11 items-center px-2 text-sm font-semibold whitespace-nowrap text-mute transition-colors hover:text-ink sm:px-3;
+  }
+
+  .nav-link.is-active {
+    @apply text-ink after:absolute after:inset-x-2 after:bottom-1 after:h-0.5 after:bg-pink sm:after:inset-x-3;
+  }
+
+  .link {
+    @apply text-blush underline decoration-blush/50 underline-offset-4 hover:decoration-blush;
+  }
+
+  .path {
+    @apply relative flex flex-col before:absolute before:top-6 before:bottom-6 before:left-[23px] before:w-0.5 before:bg-line;
+  }
+
+  .path-link {
+    @apply relative flex min-h-14 items-center gap-4 rounded-md px-2.5 py-2 text-sm;
+  }
+
+  .path-link {
+    @apply transition-colors hover:bg-surface;
+  }
+
+  .route {
+    @apply grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5;
+  }
+
+  .route-stop {
+    @apply relative flex;
+  }
+
+  .route > li:not(:last-child) .route-stop {
+    @apply lg:before:absolute lg:before:top-1/2 lg:before:-right-8 lg:before:left-7 lg:before:h-0.5 lg:before:bg-line;
+  }
+
+  .route-marker {
+    @apply chamfer z-10 flex size-7 shrink-0 items-center justify-center bg-line font-pixel text-xs text-ink transition-colors group-hover:bg-pink group-hover:text-canvas group-focus-visible:bg-pink group-focus-visible:text-canvas;
+  }
+
+  .path-marker {
+    @apply chamfer z-10 flex size-7 shrink-0 items-center justify-center bg-line-strong text-canvas transition-colors duration-500;
+  }
+
+  .is-done > .path-link > .path-marker {
+    @apply bg-ok;
+  }
+
+  .is-next > .path-link {
+    @apply bg-surface;
+  }
+
+  .is-next > .path-link > .path-marker {
+    @apply bg-pink;
+    animation: glyph-pop 320ms ease-out;
+  }
+
+  .choice {
+    @apply flex min-h-11 w-full items-center rounded-md border px-3 py-2 text-left font-mono text-sm text-ink transition-colors;
+  }
+
+  .code-block {
+    @apply overflow-x-auto rounded-md border border-line bg-canvas p-4 font-mono text-sm leading-6 text-ink;
+  }
+}
+
+@utility pixelated {
+  image-rendering: pixelated;
+}
+
+@layer components {
+  .mascot {
+    @apply pixelated inline-block h-[66px] w-[72px] shrink-0;
+    background: url("/pixel/mascot.png") 0 0 / 900% 100% no-repeat;
+    animation: mascot-hop 360ms ease-out;
+  }
+
+  .mascot-wave {
+    animation: mascot-wave 520ms steps(1) 4;
+  }
+
+  .mascot-blink {
+    animation: mascot-blink 2.4s steps(1) 2;
+  }
+
+  .mascot-cheer {
+    animation: mascot-cheer 440ms steps(1) 5;
+  }
+
+  .pixel-sprite {
+    @apply inline-block shrink-0 overflow-hidden;
+  }
+
+  .pixel-sprite > img {
+    @apply pixelated block h-full max-w-none;
+    width: calc(var(--frames) * 100%);
+    animation: sprite-play var(--duration) steps(var(--frames), jump-none);
+  }
+
+  .pixel-loop:hover > img,
+  a:hover .pixel-loop > img,
+  a:focus-visible .pixel-loop > img {
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes sprite-play {
+  to {
+    transform: translateX(calc(100% / var(--frames) - 100%));
+  }
+}
+
+@keyframes mascot-blink {
+  95% {
+    background-position-x: 0%;
+  }
+
+  96% {
+    background-position-x: 75%;
+  }
+}
+
+@keyframes mascot-cheer {
+  0% {
+    background-position-x: 87.5%;
+  }
+
+  50% {
+    background-position-x: 100%;
+  }
+}
+
+@keyframes mascot-hop {
+  40% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes mascot-wave {
+  0% {
+    background-position-x: 50%;
+  }
+
+  50% {
+    background-position-x: 62.5%;
+  }
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.shake {
+  animation: shake 240ms ease-in-out;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-leave-to {
+  opacity: 0;
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.92);
+}
+
+@layer components {
+  .hotspot {
+    @apply absolute aspect-square w-[11%] -translate-1/2 rounded-xl ring-pink/0 transition-[box-shadow,background-color] duration-200 hover:bg-pink/10 hover:ring-2 hover:ring-pink focus-visible:ring-2 focus-visible:ring-blush disabled:pointer-events-none;
+  }
+
+  .edge-hotspot {
+    @apply absolute h-[9%] w-[12%] -translate-1/2 rounded-md ring-pink/0 transition-[box-shadow,background-color] duration-200 hover:bg-pink/10 hover:ring-2 hover:ring-pink focus-visible:ring-2 focus-visible:ring-blush;
+  }
+}
+
+@layer components {
+  .hero-stage {
+    /* 66rem is an exact 8x scale of the 132x48 scene; the svh term keeps the dialog box in the first viewport. */
+    width: min(100%, 66rem, max(18rem, (100svh - 28rem) * 2.75));
+  }
+
+  .mascot-lg {
+    @apply h-[132px] w-[144px];
+  }
+}
