@@ -18,54 +18,76 @@ export function neighborsOf(graph: Graph, node: string): Neighbor[] {
 
 export function createGraphTrace(graph: Graph, start: string) {
   const { steps, record } = createRecorder<GraphFrame>()
-  const distances: Record<string, number> = Object.fromEntries(graph.nodes.map(node => [node, node === start ? 0 : Infinity]))
-  const parents: Record<string, string> = {}
-  const settled: string[] = []
-  let current: string | null = null
-  let activeEdge: GraphFrame['activeEdge'] = null
-  let examined = 0
+  const walk = startWalk(graph, start)
 
-  const distance = (node: string): number => distances[node] ?? Infinity
-  const isSettled = (node: string): boolean => settled.includes(node)
+  const distance = (node: string): number => walk.distances[node] ?? Infinity
+  const isSettled = (node: string): boolean => walk.settled.includes(node)
 
   function focus(node: string, edge: GraphFrame['activeEdge'] = null): void {
-    current = node
-    activeEdge = edge
-    settled.push(node)
+    walk.current = node
+    walk.activeEdge = edge
+    walk.settled.push(node)
   }
 
   function resume(node: string): void {
-    current = node
-    activeEdge = null
+    walk.current = node
+    walk.activeEdge = null
   }
 
   function examine(edge: Pick<GraphEdge, 'from' | 'to'>): void {
-    activeEdge = edge
-    examined += 1
+    walk.activeEdge = edge
+    walk.examined += 1
   }
 
   function improve(node: string, value: number, parent: string): void {
-    distances[node] = value
-    parents[node] = parent
+    walk.distances[node] = value
+    walk.parents[node] = parent
   }
 
   function snapshot(kind: StepKind, label: string, note: string, frontier: readonly FrontierEntry[]): void {
-    record({
-      kind,
-      label,
-      note,
-      metrics: traceMetrics(settled.length, graph.nodes.length, frontier.length, examined),
-      frame: { current, activeEdge, frontier: [...frontier], settled: [...settled], distances: { ...distances }, parents: { ...parents } },
-    })
+    const metrics = traceMetrics(walk.settled.length, graph.nodes.length, frontier.length, walk.examined)
+    record({ kind, label, note, metrics, frame: frameOf(walk, frontier) })
   }
 
   function finish(algorithm: string): void {
-    current = null
-    activeEdge = null
-    snapshot('done', 'Selesai', reachSummary(algorithm, start, settled.length, graph.nodes.length), [])
+    walk.current = null
+    walk.activeEdge = null
+    snapshot('done', 'Selesai', reachSummary(algorithm, start, walk.settled.length, graph.nodes.length), [])
   }
 
   return { steps, distance, isSettled, focus, resume, examine, improve, snapshot, finish }
+}
+
+interface Walk {
+  current: string | null
+  activeEdge: GraphFrame['activeEdge']
+  examined: number
+  readonly settled: string[]
+  readonly distances: Record<string, number>
+  readonly parents: Record<string, string>
+}
+
+function startWalk(graph: Graph, start: string): Walk {
+  return {
+    current: null,
+    activeEdge: null,
+    examined: 0,
+    settled: [],
+    distances: Object.fromEntries(graph.nodes.map(node => [node, node === start ? 0 : Infinity])),
+    parents: {},
+  }
+}
+
+// Copies the walk so every recorded step keeps its own state.
+function frameOf(walk: Walk, frontier: readonly FrontierEntry[]): GraphFrame {
+  return {
+    current: walk.current,
+    activeEdge: walk.activeEdge,
+    frontier: [...frontier],
+    settled: [...walk.settled],
+    distances: { ...walk.distances },
+    parents: { ...walk.parents },
+  }
 }
 
 function traceMetrics(settled: number, total: number, frontier: number, examined: number) {
