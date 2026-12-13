@@ -33,7 +33,7 @@ async function signOut(): Promise<void> {
       <span class="font-pixel text-xl text-ink">Glyph</span>
     </NuxtLink>
     <nav aria-label="Navigasi utama" class="order-last w-full sm:order-none sm:w-auto">
-      <ul class="flex gap-1">
+      <ul class="flex sm:gap-1">
         <li v-for="link in LINKS" :key="link.to">
           <NuxtLink :to="link.to" class="nav-link" :class="{ 'is-active': isActive(link) }">
             {{ link.label }}

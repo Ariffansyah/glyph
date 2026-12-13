@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { NuxtLink } from '#components'
 import { heroSprite } from '~/utils/pixelSprites'
 import PixelGlyph from '~/components/ui/PixelGlyph.vue'
@@ -10,11 +11,24 @@ const CHOICES = [
   { to: '/simulator', label: 'Aku mau mencoba simulator dulu' },
   { to: '/kasus', label: 'Algoritma ini dipakai untuk apa?' },
 ] as const
+
+const paused = ref(false)
 </script>
 
 <template>
   <section aria-labelledby="judul-landing">
-    <PixelSprite :sprite="heroSprite" priority class="hero-stage" />
+    <div class="relative">
+      <PixelSprite :sprite="heroSprite" priority class="hero-stage" :class="{ 'is-paused': paused }" />
+      <button
+        type="button"
+        class="control absolute top-0 left-0 motion-reduce:hidden"
+        :aria-label="paused ? 'Putar animasi' : 'Jeda animasi'"
+        :title="paused ? 'Putar animasi' : 'Jeda animasi'"
+        @click="paused = !paused"
+      >
+        <PixelGlyph :name="paused ? 'play' : 'pause'" class="size-3.5" />
+      </button>
+    </div>
     <div class="relative mt-5">
       <p class="chamfer absolute -top-3.5 left-5 z-10 bg-pink px-3 py-1 font-pixel text-sm text-canvas sm:left-8">
         Glyph

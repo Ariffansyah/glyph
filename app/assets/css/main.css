@@ -164,11 +164,11 @@
   }
 
   .nav-link {
-    @apply relative inline-flex min-h-11 items-center px-2 text-sm font-semibold whitespace-nowrap text-mute transition-colors hover:text-ink sm:px-3;
+    @apply relative inline-flex min-h-11 items-center px-1.5 text-sm font-semibold whitespace-nowrap text-mute transition-colors hover:text-ink sm:px-3;
   }
 
   .nav-link.is-active {
-    @apply text-ink after:absolute after:inset-x-2 after:bottom-1 after:h-0.5 after:bg-pink sm:after:inset-x-3;
+    @apply text-ink after:absolute after:inset-x-1.5 after:bottom-1 after:h-0.5 after:bg-pink sm:after:inset-x-3;
   }
 
   .link {
@@ -364,6 +364,15 @@
   .hero-stage {
     /* 66rem is an exact 8x scale of the 132x48 scene; the svh term keeps the dialog box in the first viewport. */
     width: min(100%, 66rem, max(18rem, (100svh - 28rem) * 2.75));
+  }
+
+  /* The hero loops, unlike the one-shot illustrations, so it carries a pause button (WCAG 2.2.2). */
+  .hero-stage.pixel-sprite > img {
+    animation-iteration-count: infinite;
+  }
+
+  .hero-stage.is-paused > img {
+    animation-play-state: paused;
   }
 
   .mascot-lg {
