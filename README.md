@@ -32,7 +32,7 @@ Buka `http://localhost:3000`. Perintah lain: `npm run build`, `npm run preview`,
 
 ## Format masukan
 
-**Graf** (tidak berarah, maksimal 10 simpul). Satu sisi per baris: `asal tujuan bobot`. Bobot 1 sampai 99 dan boleh dikosongkan (bernilai 1).
+**Graf** (tidak berarah, maksimal 10 simpul). Satu sisi per baris: `asal tujuan bobot`. Bobot 1 sampai 99 dan boleh dikosongkan (bernilai 1). Nama simpul dan state diawali huruf, maksimal 4 karakter.
 
 ```text
 A B 4
@@ -40,7 +40,7 @@ A C 2
 B C 1
 ```
 
-**DFA** (maksimal 8 state). Satu baris `start`, satu atau lebih baris `accept`, lalu satu transisi per baris: `asal simbol tujuan`. Transisi yang tidak ditulis membuat string ditolak.
+**DFA** (maksimal 8 state). Satu baris `start`, satu atau lebih baris `accept`, lalu satu transisi per baris: `asal simbol tujuan`. Transisi yang tidak ditulis membuat string ditolak. Alfabet diambil dari simbol pada transisi, dan string input maksimal 20 simbol (kosong berarti ε).
 
 ```text
 start q0
@@ -57,6 +57,7 @@ shared/
   validators/   inputValidator: teks -> model, dengan nomor baris pada pesan kesalahan
   presets/      contoh graf dan automaton
   types/        kontrak readonly
+  utils/        format jarak
 app/
   pages/        satu halaman simulator
   components/   simulator, visual, ui, layout
