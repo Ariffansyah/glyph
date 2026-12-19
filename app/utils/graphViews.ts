@@ -1,16 +1,8 @@
 import type { GraphAlgorithm } from '#shared/types/graph'
+import { bfsEngine } from '#shared/engines/bfsEngine'
+import { dijkstraEngine } from '#shared/engines/dijkstraEngine'
 
-interface GraphView {
-  readonly frontier: string
-  readonly order: string
-  readonly distance: string
-  readonly table: string
-  readonly labFrontier: boolean
-}
-
-export const graphViews: Readonly<Record<GraphAlgorithm, GraphView>> = {
-  bfs: { frontier: 'Antrean (FIFO)', order: 'Kiri = depan antrean', distance: 'Jarak (sisi)', table: 'Tabel jarak', labFrontier: true },
-  dfs: { frontier: 'Tumpukan (LIFO)', order: 'Kanan = puncak tumpukan', distance: 'Kedalaman', table: 'Tabel kedalaman', labFrontier: true },
-  dijkstra: { frontier: 'Antrean prioritas', order: 'Kiri = jarak terkecil', distance: 'Jarak (bobot)', table: 'Tabel jarak', labFrontier: false },
-  prim: { frontier: 'Antrean prioritas', order: 'Kiri = key terkecil', distance: 'Key (bobot sisi)', table: 'Tabel key', labFrontier: false },
-}
+export const graphViews = {
+  bfs: { engine: bfsEngine, weighted: false, frontier: 'Antrean (FIFO)', order: 'Kiri = depan antrean', distance: 'Jarak (sisi)' },
+  dijkstra: { engine: dijkstraEngine, weighted: true, frontier: 'Antrean prioritas', order: 'Kiri = jarak terkecil', distance: 'Jarak (bobot)' },
+} as const satisfies Record<GraphAlgorithm, object>

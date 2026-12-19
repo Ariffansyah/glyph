@@ -7,25 +7,19 @@ import StepTimeline from './StepTimeline.vue'
 
 const props = defineProps<{ steps: readonly StepSnapshot<TFrame>[], title: string }>()
 
-const slots = defineSlots<{
-  input?: () => unknown
+defineSlots<{
+  input: () => unknown
   stage: (scope: { step: StepSnapshot<TFrame> }) => unknown
   inspector: (scope: { step: StepSnapshot<TFrame> }) => unknown
 }>()
 
-const LAYOUTS = {
-  workspace: { grid: 'lg:grid-cols-[19rem_minmax(0,1fr)] xl:grid-cols-[19rem_minmax(0,1fr)_21rem]', inspector: 'lg:col-span-2 xl:col-span-1' },
-  embedded: { grid: 'xl:grid-cols-[minmax(0,1fr)_21rem]', inspector: '' },
-}
-
 const { index, speed, current, playing, seek, toggle, forward, back, reset } = useSimulation(toRef(() => props.steps))
 const headingId = useId()
-const layout = slots.input ? LAYOUTS.workspace : LAYOUTS.embedded
 </script>
 
 <template>
-  <div class="grid items-start gap-4" :class="layout.grid">
-    <div v-if="slots.input" class="order-last lg:order-none">
+  <div class="grid items-start gap-4 lg:grid-cols-[19rem_minmax(0,1fr)] xl:grid-cols-[19rem_minmax(0,1fr)_21rem]">
+    <div class="order-last lg:order-none">
       <slot name="input" />
     </div>
     <section class="panel flex min-w-0 flex-col gap-5" :aria-labelledby="headingId">
@@ -50,7 +44,7 @@ const layout = slots.input ? LAYOUTS.workspace : LAYOUTS.embedded
         Belum ada langkah untuk diputar karena masukan masih salah. Perbaiki baris yang disebut di panel masukan, atau pilih salah satu contoh siap pakai.
       </p>
     </section>
-    <div v-if="current" :class="layout.inspector">
+    <div v-if="current" class="lg:col-span-2 xl:col-span-1">
       <slot name="inspector" :step="current" />
     </div>
   </div>

@@ -1,7 +1,7 @@
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt().append({
-  files: ['app/**', 'server/**', 'shared/**'],
+  files: ['app/**', 'shared/**'],
   rules: {
     'complexity': ['error', 10],
     'max-depth': ['error', 3],

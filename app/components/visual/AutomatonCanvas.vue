@@ -6,10 +6,8 @@ import { type NodeTone, statusTones } from '~/utils/tones'
 import { groupTransitions, type TransitionLink } from '~/utils/transitionLinks'
 import GlyphEdge from '~/components/visual/svg/GlyphEdge.vue'
 import GlyphNode from '~/components/visual/svg/GlyphNode.vue'
-import NodeHotspots from './NodeHotspots.vue'
 
-const props = defineProps<{ dfa: Dfa, frame: AutomatonFrame, selectAction?: string }>()
-const emit = defineEmits<{ select: [state: string] }>()
+const props = defineProps<{ dfa: Dfa, frame: AutomatonFrame }>()
 
 const START_LOOP_TILT = Math.PI / 3
 const PAIR_BEND = 28
@@ -70,7 +68,6 @@ function isActive(link: TransitionLink): boolean {
           :initial="state.initial"
         />
       </svg>
-      <NodeHotspots v-if="selectAction" :points="layout.points" :action="selectAction" @select="emit('select', $event)" />
     </div>
     <figcaption class="text-xs text-mute">
       Panah masuk menandai state awal. Garis ganda menandai state penerima.

@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { NuxtPage } from '#components'
-import SiteFooter from '~/components/layout/SiteFooter.vue'
 import SiteHeader from '~/components/layout/SiteHeader.vue'
-import XpToasts from '~/components/layout/XpToasts.vue'
 </script>
 
 <template>
@@ -11,7 +9,5 @@ import XpToasts from '~/components/layout/XpToasts.vue'
     <main class="flex-1">
       <NuxtPage />
     </main>
-    <SiteFooter />
-    <XpToasts />
   </div>
 </template>

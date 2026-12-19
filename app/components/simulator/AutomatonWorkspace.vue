@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { tracksByTopic } from '#shared/course/catalog'
 import { dfaEngine } from '#shared/engines/dfaEngine'
 import { automatonPresets, defaultAutomatonPreset } from '#shared/presets/automatonPresets'
 import type { AutomatonPreset } from '#shared/types/preset'
-import { checkWord, parseDfa } from '#shared/validators/automatonValidator'
+import { checkWord, parseDfa } from '#shared/validators/inputValidator'
+import { topics } from '~/utils/topics'
 import AutomatonCanvas from '~/components/visual/AutomatonCanvas.vue'
 import FormField from '~/components/ui/FormField.vue'
 import InputPanel from './InputPanel.vue'
@@ -13,15 +13,10 @@ import SimulationShell from './SimulationShell.vue'
 import StateInspector from './StateInspector.vue'
 import TransitionTable from '~/components/visual/TransitionTable.vue'
 
-const props = withDefaults(defineProps<{ preset?: AutomatonPreset, embedded?: boolean }>(), {
-  preset: () => defaultAutomatonPreset,
-  embedded: false,
-})
-
 const HINT = 'Tulis baris start dan accept, lalu satu transisi per baris: asal simbol tujuan. Transisi yang tidak ditulis membuat string ditolak.'
 
-const source = ref(props.preset.source)
-const word = ref(props.preset.word)
+const source = ref(defaultAutomatonPreset.source)
+const word = ref(defaultAutomatonPreset.word)
 
 const parsed = computed(() => parseDfa(source.value))
 const dfa = computed(() => (parsed.value.ok ? parsed.value.value : null))
@@ -35,8 +30,8 @@ function loadPreset(preset: AutomatonPreset): void {
 </script>
 
 <template>
-  <SimulationShell :steps :title="tracksByTopic.dfa.title">
-    <template v-if="!embedded" #input>
+  <SimulationShell :steps :title="topics.dfa.title">
+    <template #input>
       <InputPanel
         v-model="source"
         title="Automaton"

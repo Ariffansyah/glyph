@@ -23,15 +23,10 @@ export function createGraphTrace(graph: Graph, start: string) {
   const distance = (node: string): number => walk.distances[node] ?? Infinity
   const isSettled = (node: string): boolean => walk.settled.includes(node)
 
-  function focus(node: string, edge: GraphFrame['activeEdge'] = null): void {
-    walk.current = node
-    walk.activeEdge = edge
-    walk.settled.push(node)
-  }
-
-  function resume(node: string): void {
+  function focus(node: string): void {
     walk.current = node
     walk.activeEdge = null
+    walk.settled.push(node)
   }
 
   function examine(edge: Pick<GraphEdge, 'from' | 'to'>): void {
@@ -55,7 +50,7 @@ export function createGraphTrace(graph: Graph, start: string) {
     snapshot('done', 'Selesai', reachSummary(algorithm, start, walk.settled.length, graph.nodes.length), [])
   }
 
-  return { steps, distance, isSettled, focus, resume, examine, improve, snapshot, finish }
+  return { steps, distance, isSettled, focus, examine, improve, snapshot, finish }
 }
 
 interface Walk {

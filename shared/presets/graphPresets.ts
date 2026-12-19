@@ -18,7 +18,7 @@ const twoIslands: Preset = {
   source: ['A B 2', 'B C 3', 'C A 4', 'D E 1'].join('\n'),
 }
 
-export const mazePreset: Preset = {
+const mazePreset: Preset = {
   id: 'labirin',
   name: 'Labirin',
   source: ['A B', 'A F', 'B C', 'B E', 'C D', 'E G', 'F G'].join('\n'),

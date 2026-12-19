@@ -1,6 +1,6 @@
 import type { StepSnapshot } from './step'
 
-export type GraphAlgorithm = 'bfs' | 'dfs' | 'dijkstra' | 'prim'
+export type GraphAlgorithm = 'bfs' | 'dijkstra'
 
 export interface GraphEdge {
   readonly from: string

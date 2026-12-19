@@ -16,7 +16,8 @@ const ROWS = [
   '...PPPPPP...',
 ]
 
-const FILLS = { g: 'fill-ok', m: 'fill-line-strong', p: 'fill-pink', P: 'fill-pink-dark', b: 'fill-blush', w: 'fill-ink', k: 'fill-canvas' } as const
+// Fixed colours, matching favicon.svg: themed ink and canvas would invert the eyes.
+const FILLS = { g: 'fill-[#8fe3b4]', m: 'fill-[#7f74c4]', p: 'fill-[#ff6fc1]', P: 'fill-[#c23d8c]', b: 'fill-[#ffb0dc]', w: 'fill-[#f7f4ff]', k: 'fill-[#14102e]' } as const
 
 const layers = Object.entries(FILLS).map(([key, fill]) => ({ key, fill, path: pixelPath(ROWS, key) }))
 </script>

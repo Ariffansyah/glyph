@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { tracksByTopic } from '#shared/course/catalog'
-import { graphAlgorithms } from '#shared/engines/graphAlgorithms'
 import { defaultGraphPreset, graphPresets } from '#shared/presets/graphPresets'
 import type { GraphAlgorithm } from '#shared/types/graph'
 import type { Preset } from '#shared/types/preset'
-import { parseGraph } from '#shared/validators/graphValidator'
+import { parseGraph } from '#shared/validators/inputValidator'
+import { graphViews } from '~/utils/graphViews'
+import { topics } from '~/utils/topics'
 import FormField from '~/components/ui/FormField.vue'
 import GraphCanvas from '~/components/visual/GraphCanvas.vue'
 import GraphDetails from '~/components/visual/GraphDetails.vue'
@@ -13,14 +13,11 @@ import InputPanel from './InputPanel.vue'
 import SimulationShell from './SimulationShell.vue'
 import StateInspector from './StateInspector.vue'
 
-const props = withDefaults(defineProps<{ algorithm: GraphAlgorithm, preset?: Preset, embedded?: boolean }>(), {
-  preset: () => defaultGraphPreset,
-  embedded: false,
-})
+const props = defineProps<{ algorithm: GraphAlgorithm }>()
 
 const HINT = 'Satu sisi per baris: asal tujuan bobot. Bobot boleh dikosongkan (bernilai 1). Graf tidak berarah, maksimal 10 simpul.'
 
-const source = ref(props.preset.source)
+const source = ref(defaultGraphPreset.source)
 const chosenStart = ref('')
 
 const parsed = computed(() => parseGraph(source.value))
@@ -32,7 +29,7 @@ const start = computed({
     chosenStart.value = node
   },
 })
-const steps = computed(() => (graph.value ? graphAlgorithms[props.algorithm].engine(graph.value, start.value) : []))
+const steps = computed(() => (graph.value ? graphViews[props.algorithm].engine(graph.value, start.value) : []))
 
 function loadPreset(preset: Preset): void {
   source.value = preset.source
@@ -41,8 +38,8 @@ function loadPreset(preset: Preset): void {
 </script>
 
 <template>
-  <SimulationShell :steps :title="tracksByTopic[algorithm].title">
-    <template v-if="!embedded" #input>
+  <SimulationShell :steps :title="topics[algorithm].title">
+    <template #input>
       <InputPanel
         v-model="source"
         title="Graf"
@@ -66,7 +63,7 @@ function loadPreset(preset: Preset): void {
         v-if="graph"
         :graph
         :frame="step.frame"
-        :weighted="graphAlgorithms[algorithm].weighted"
+        :weighted="graphViews[algorithm].weighted"
         select-action="Mulai dari simpul"
         @select="start = $event"
       />

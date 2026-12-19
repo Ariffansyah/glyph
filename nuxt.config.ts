@@ -3,26 +3,17 @@ import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
-  modules: ['@nuxt/eslint', 'nuxt-auth-utils'],
+  modules: ['@nuxt/eslint'],
   imports: { autoImport: false },
   components: { dirs: [] },
   css: ['~/assets/css/main.css'],
-  runtimeConfig: {
-    database: { url: 'file:local.db', authToken: '' },
-    public: { siteUrl: '' },
-  },
   app: {
-    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'id' },
-      title: 'Belajar algoritma langkah demi langkah',
-      titleTemplate: '%s · Glyph',
+      title: 'Glyph: simulasi BFS, Dijkstra, dan DFA langkah demi langkah',
       meta: [
-        { name: 'description', content: 'Belajar BFS, DFS, Dijkstra, Prim, dan DFA lewat pelajaran, simulasi langkah demi langkah, latihan prediksi, studi kasus nyata, dan tantangan kode.' },
-        { name: 'theme-color', content: '#1a161a' },
-        { property: 'og:site_name', content: 'Glyph' },
-        { property: 'og:type', content: 'website' },
-        { property: 'og:locale', content: 'id_ID' },
+        { name: 'description', content: 'Simulasikan BFS, Dijkstra, dan DFA dengan graf atau automaton buatanmu sendiri, langkah demi langkah.' },
+        { name: 'theme-color', content: '#14102e' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
@@ -35,5 +26,4 @@ export default defineNuxtConfig({
     },
   },
   vite: { plugins: [tailwindcss()] },
-  nitro: { imports: { autoImport: true } },
 })

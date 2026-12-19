@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { dfaEngine } from '../shared/engines/dfaEngine'
 import { automatonPresets } from '../shared/presets/automatonPresets'
 import type { Dfa } from '../shared/types/automaton'
-import { checkWord, parseDfa } from '../shared/validators/automatonValidator'
+import { checkWord, parseDfa } from '../shared/validators/inputValidator'
 
 function dfaFrom(source: string): Dfa {
   const result = parseDfa(source)
