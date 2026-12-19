@@ -2,7 +2,7 @@
 
 *See Every State, Master Every Step.* Subtema: **STEM**.
 
-Glyph adalah aplikasi web untuk memahami BFS, Dijkstra, dan Deterministic Finite Automaton (DFA) langkah demi langkah. Seluruh kalkulasi berjalan di peramban, tanpa backend.
+Glyph adalah aplikasi web untuk memahami BFS, Dijkstra, dan Deterministic Finite Automaton (DFA) langkah demi langkah. Glyph adalah SPA Nuxt: seluruh kalkulasi berjalan di peramban, tanpa backend.
 
 ## Fitur
 

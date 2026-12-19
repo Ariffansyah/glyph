@@ -151,6 +151,6 @@
   }
 
   .hotspot {
-    @apply absolute aspect-square w-[11%] -translate-1/2 rounded-xl ring-pink/0 transition-[box-shadow,background-color] duration-200 hover:bg-pink/10 hover:ring-2 hover:ring-pink focus-visible:ring-2 focus-visible:ring-blush disabled:pointer-events-none;
+    @apply absolute aspect-square w-[11%] -translate-1/2 rounded-xl ring-pink/0 transition-[box-shadow,background-color] duration-200 hover:bg-pink/10 hover:ring-2 hover:ring-pink focus-visible:ring-2 focus-visible:ring-blush;
   }
 }

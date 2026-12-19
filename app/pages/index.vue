@@ -17,9 +17,9 @@ const mode = ref<Topic>('bfs')
       <p class="max-w-xl text-sm leading-6 text-mute">
         {{ topics[mode].summary }}
       </p>
-      <ModeSelector v-model="mode" :topics="MODES" />
+      <ModeSelector v-model="mode" :modes="MODES" />
     </div>
     <AutomatonWorkspace v-if="mode === 'dfa'" />
-    <GraphWorkspace v-else :key="mode" :algorithm="mode" />
+    <GraphWorkspace v-else :algorithm="mode" />
   </div>
 </template>

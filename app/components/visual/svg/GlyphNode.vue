@@ -31,7 +31,7 @@ const style = computed(() => nodeTones[props.tone])
       <polygon :points="OUTLINE" stroke-width="2" class="transition-colors duration-300" :class="style.shape" />
       <polygon v-if="accepting" :points="INNER_OUTLINE" fill="none" stroke-width="2" class="transition-colors duration-300" :class="style.ring" />
     </g>
-    <text text-anchor="middle" dominant-baseline="central" class="font-mono text-sm font-semibold transition-colors duration-300" :class="style.text">{{ label }}</text>
-    <text v-if="caption" :y="NODE_HALF + 16" text-anchor="middle" paint-order="stroke" stroke-width="4" class="fill-mute stroke-canvas font-mono text-xs">{{ caption }}</text>
+    <text text-anchor="middle" dominant-baseline="central" class="font-mono text-lg font-semibold transition-colors duration-300" :class="style.text">{{ label }}</text>
+    <text v-if="caption" :y="NODE_HALF + 18" text-anchor="middle" paint-order="stroke" stroke-width="4" class="fill-mute stroke-canvas font-mono text-base">{{ caption }}</text>
   </g>
 </template>

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useId } from 'vue'
 import type { Topic } from '#shared/types/topic'
-import { topics as info } from '~/utils/topics'
+import { topics } from '~/utils/topics'
 
-defineProps<{ topics: readonly Topic[] }>()
+defineProps<{ modes: readonly Topic[] }>()
 const mode = defineModel<Topic>({ required: true })
 const group = useId()
 </script>
@@ -13,10 +13,10 @@ const group = useId()
     <legend class="sr-only">
       Pilih simulasi
     </legend>
-    <label v-for="topic in topics" :key="topic">
+    <label v-for="topic in modes" :key="topic">
       <input v-model="mode" type="radio" :name="group" :value="topic" class="peer sr-only">
       <span class="flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-mute sm:px-4 transition-colors hover:text-ink peer-checked:bg-pink peer-checked:text-canvas peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan">
-        {{ info[topic].label }}
+        {{ topics[topic].label }}
       </span>
     </label>
   </fieldset>

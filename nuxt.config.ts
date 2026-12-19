@@ -3,6 +3,7 @@ import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
+  ssr: false,
   modules: ['@nuxt/eslint'],
   imports: { autoImport: false },
   components: { dirs: [] },
