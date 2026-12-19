@@ -49,12 +49,12 @@ describe('graph engines', () => {
 describe('graph validation', () => {
   it('rejects self-loops with the line number', () => {
     const result = parseGraph('A A 3\nA B')
-    expect(result.ok ? [] : result.errors).toEqual(['Baris 1: A tidak boleh terhubung ke dirinya sendiri.'])
+    expect(result.ok ? [] : result.errors).toEqual(['Baris 1: A nggak boleh nyambung ke dirinya sendiri.'])
   })
 
   it('rejects an edge written twice in either direction', () => {
     const result = parseGraph('A B 1\nB A 2')
-    expect(result.ok ? [] : result.errors).toEqual(['Baris 2: sisi A B sudah ditulis sebelumnya.'])
+    expect(result.ok ? [] : result.errors).toEqual(['Baris 2: sisi A B udah ditulis di atas.'])
   })
 
   it('defaults a missing weight to 1', () => {

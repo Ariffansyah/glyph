@@ -17,7 +17,7 @@ export function parseGraph(source: string): ParseResult<Graph> {
   const nodes = [...new Set(edges.flatMap(({ from, to }) => [from, to]))]
   const errors = [
     ...duplicateEdges(parsed.value),
-    ...failedChecks([[nodes.length > MAX_NODES, `Graf maksimal ${MAX_NODES} simpul agar tetap terbaca (sekarang ${nodes.length}).`]]),
+    ...failedChecks([[nodes.length > MAX_NODES, `Graf maksimal ${MAX_NODES} simpul biar tetap kebaca (sekarang ${nodes.length}).`]]),
   ]
   if (errors.length > 0) return fail(errors)
 
@@ -28,7 +28,7 @@ function parseEdge(text: string): ParseResult<GraphEdge> {
   if (!EDGE_LINE.test(text)) return fail([EDGE_FORMAT])
 
   const edge = toEdge(text.split(' '))
-  if (edge.from === edge.to) return fail([`${edge.from} tidak boleh terhubung ke dirinya sendiri.`])
+  if (edge.from === edge.to) return fail([`${edge.from} nggak boleh nyambung ke dirinya sendiri.`])
 
   return succeed(edge)
 }
@@ -41,7 +41,7 @@ function duplicateEdges(edges: readonly NumberedValue<GraphEdge>[]): string[] {
   const seen = new Set<string>()
   return edges.flatMap(({ line, value }) => {
     const pair = [value.from, value.to].sort().join(' ')
-    if (seen.has(pair)) return [`Baris ${line}: sisi ${pair} sudah ditulis sebelumnya.`]
+    if (seen.has(pair)) return [`Baris ${line}: sisi ${pair} udah ditulis di atas.`]
     seen.add(pair)
     return []
   })
@@ -57,7 +57,7 @@ const START_LINE = new RegExp(`^start ${NAME_PATTERN}$`)
 const ACCEPT_LINE = new RegExp(`^accept( ${NAME_PATTERN})+$`)
 const MOVE_LINE = new RegExp(`^${NAME_PATTERN} \\S ${NAME_PATTERN}$`, 'u')
 const EMPTY_DFA = 'Tulis definisi DFA: baris "start", baris "accept", lalu transisi seperti "q0 a q1".'
-const LINE_FORMAT = 'tidak dikenali. Gunakan "start q0", "accept q1 q2", atau "q0 a q1" (asal, satu simbol, tujuan).'
+const LINE_FORMAT = 'nggak dikenali. Pakai "start q0", "accept q1 q2", atau "q0 a q1" (asal, satu simbol, tujuan).'
 
 export function parseDfa(source: string): ParseResult<Dfa> {
   const parsed = parseLines(source, parseDfaLine, EMPTY_DFA)
@@ -72,7 +72,7 @@ export function parseDfa(source: string): ParseResult<Dfa> {
       [starts.length !== 1, 'Tentukan tepat satu state awal, misalnya "start q0".'],
       [accepting.length === 0, 'Tentukan state penerima, misalnya "accept q2".'],
       [transitions.length === 0, 'Tambahkan minimal satu transisi, misalnya "q0 a q1".'],
-      [states.length > MAX_STATES, `DFA maksimal ${MAX_STATES} state agar tetap terbaca (sekarang ${states.length}).`],
+      [states.length > MAX_STATES, `DFA maksimal ${MAX_STATES} state biar tetap kebaca (sekarang ${states.length}).`],
     ]),
     ...nondeterministicMoves(transitions),
   ]
@@ -87,7 +87,7 @@ export function checkWord(dfa: Dfa, word: string): string[] {
   const unknown = [...new Set(symbols)].filter(symbol => !dfa.alphabet.includes(symbol))
   return failedChecks([
     [symbols.length > MAX_WORD, `String input maksimal ${MAX_WORD} simbol.`],
-    [unknown.length > 0, `Simbol ${unknown.map(symbol => `"${symbol}"`).join(', ')} tidak ada di alfabet {${dfa.alphabet.join(', ')}}.`],
+    [unknown.length > 0, `Simbol ${unknown.map(symbol => `"${symbol}"`).join(', ')} nggak ada di alfabet {${dfa.alphabet.join(', ')}}.`],
   ])
 }
 
@@ -113,6 +113,6 @@ function nondeterministicMoves(transitions: readonly DfaTransition[]): string[] 
   const repeated = new Set(moves.filter((move, index) => moves.indexOf(move) !== index))
   return [...repeated].map(move => {
     const [from, symbol] = move.split(' ')
-    return `${from} punya lebih dari satu transisi untuk simbol "${symbol}". DFA hanya boleh satu.`
+    return `${from} punya lebih dari satu transisi buat simbol "${symbol}". Di DFA cuma boleh satu.`
   })
 }

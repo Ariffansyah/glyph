@@ -13,8 +13,9 @@ export interface EdgeGeometry {
   readonly arrow: string
 }
 
-export const STAGE_SIZE = { width: 440, height: 400 } as const
+const STAGE_SIZE = { width: 440, height: 400 } as const
 export const STAGE_VIEWBOX = `0 0 ${STAGE_SIZE.width} ${STAGE_SIZE.height}`
+export const GRAPH_BOX = { x: 50, y: 30, width: 340, height: 350 } as const
 export const NODE_HALF = 20
 
 const CENTER: Point = { x: 220, y: 200 }
@@ -52,7 +53,7 @@ export function linkGeometry(from: Point, to: Point, bend = 0): EdgeGeometry {
   const end = add(to, scale(unit(subtract(control, to)), NODE_HALF + 2))
   return {
     path: `M${format(start)}Q${format(control)} ${format(end)}`,
-    label: quadraticPoint(start, control, end, LABEL_AT),
+    label: labelPoint(start, control, end),
     arrow: arrowHead(end, unit(subtract(end, control))),
   }
 }
@@ -80,9 +81,9 @@ export function octagon(half: number, cut: number): string {
   return corners.map(format).join(' ')
 }
 
-function quadraticPoint(start: Point, control: Point, end: Point, at: number): Point {
-  const rest = 1 - at
-  return add(add(scale(start, rest * rest), scale(control, 2 * rest * at)), scale(end, at * at))
+function labelPoint(start: Point, control: Point, end: Point): Point {
+  const rest = 1 - LABEL_AT
+  return add(add(scale(start, rest * rest), scale(control, 2 * rest * LABEL_AT)), scale(end, LABEL_AT * LABEL_AT))
 }
 
 function arrowHead(tip: Point, direction: Point): string {

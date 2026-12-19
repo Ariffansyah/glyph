@@ -26,8 +26,10 @@ const labelWidth = computed(() => 14 + (props.label?.length ?? 0) * 9.6)
     />
     <polygon v-if="directed" :points="geometry.arrow" fill="currentColor" />
     <g v-if="label" :transform="`translate(${geometry.label.x} ${geometry.label.y})`">
-      <rect :x="-labelWidth / 2" y="-12" :width="labelWidth" height="24" rx="3" class="fill-canvas" stroke="currentColor" />
-      <text text-anchor="middle" dominant-baseline="central" class="fill-ink font-mono text-base">{{ label }}</text>
+      <g class="max-sm:scale-125">
+        <rect :x="-labelWidth / 2" y="-12" :width="labelWidth" height="24" rx="3" class="fill-canvas" stroke="currentColor" />
+        <text text-anchor="middle" dominant-baseline="central" class="fill-ink font-mono text-base">{{ label }}</text>
+      </g>
     </g>
   </g>
 </template>

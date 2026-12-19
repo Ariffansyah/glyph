@@ -13,7 +13,7 @@ import SimulationShell from './SimulationShell.vue'
 import StateInspector from './StateInspector.vue'
 import TransitionTable from '~/components/visual/TransitionTable.vue'
 
-const HINT = 'Tulis baris start dan accept, lalu satu transisi per baris: asal simbol tujuan. Transisi yang tidak ditulis membuat string ditolak.'
+const HINT = 'Tulis baris start dan accept, lalu satu transisi per baris: asal simbol tujuan. Kalau transisinya nggak ditulis, string-nya ditolak.'
 
 const source = ref(defaultAutomatonPreset.source)
 const word = ref(defaultAutomatonPreset.word)
@@ -50,7 +50,7 @@ function loadPreset(preset: AutomatonPreset): void {
             spellcheck="false"
             autocomplete="off"
             autocapitalize="off"
-            placeholder="Kosongkan untuk ε"
+            placeholder="Kosongin buat ε"
           >
         </FormField>
       </InputPanel>

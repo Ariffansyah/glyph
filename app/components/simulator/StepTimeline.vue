@@ -15,7 +15,7 @@ const scrubbed = computed({
 </script>
 
 <template>
-  <SectionBlock title="Riwayat langkah" caption="Geser atau pilih kotak untuk melompat ke langkah itu.">
+  <SectionBlock title="Riwayat langkah" caption="Geser atau klik kotaknya buat lompat ke langkah itu.">
     <input v-model.number="scrubbed" type="range" min="0" :max="steps.length - 1" class="w-full accent-pink" aria-label="Geser langkah">
     <ol class="flex flex-wrap gap-1.5">
       <li v-for="(step, position) in steps" :key="step.id">

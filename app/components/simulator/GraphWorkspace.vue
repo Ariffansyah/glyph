@@ -15,7 +15,7 @@ import StateInspector from './StateInspector.vue'
 
 const props = defineProps<{ algorithm: GraphAlgorithm }>()
 
-const HINT = 'Satu sisi per baris: asal tujuan bobot. Bobot boleh dikosongkan (bernilai 1). Graf tidak berarah, maksimal 10 simpul.'
+const HINT = 'Satu baris satu sisi: asal tujuan bobot. Bobot boleh dikosongin (dianggap 1). Grafnya dua arah, maksimal 10 simpul.'
 
 const source = ref(defaultGraphPreset.source)
 const chosenStart = ref('')

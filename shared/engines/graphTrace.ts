@@ -1,5 +1,5 @@
 import type { FrontierEntry, Graph, GraphEdge, GraphFrame } from '../types/graph'
-import type { StepKind } from '../types/step'
+import type { StepSnapshot } from '../types/step'
 import { createRecorder } from './recorder'
 
 export interface Neighbor {
@@ -16,10 +16,28 @@ export function neighborsOf(graph: Graph, node: string): Neighbor[] {
     .sort((left, right) => left.node.localeCompare(right.node))
 }
 
+type Caption = Pick<StepSnapshot<GraphFrame>, 'kind' | 'label' | 'note'>
+
 export function createGraphTrace(graph: Graph, start: string) {
   const { steps, record } = createRecorder<GraphFrame>()
   const walk = startWalk(graph, start)
 
+  function snapshot(caption: Caption, frontier: readonly FrontierEntry[]): void {
+    const metrics = traceMetrics(walk, graph.nodes.length, frontier.length)
+    record({ ...caption, metrics, frame: frameOf(walk, frontier) })
+  }
+
+  function finish(algorithm: string): void {
+    walk.current = null
+    walk.activeEdge = null
+    const note = reachSummary({ algorithm, start, reached: walk.settled.length, total: graph.nodes.length })
+    snapshot({ kind: 'done', label: 'Selesai', note }, [])
+  }
+
+  return { steps, snapshot, finish, ...walkActions(walk) }
+}
+
+function walkActions(walk: Walk) {
   const distance = (node: string): number => walk.distances[node] ?? Infinity
   const isSettled = (node: string): boolean => walk.settled.includes(node)
 
@@ -39,18 +57,7 @@ export function createGraphTrace(graph: Graph, start: string) {
     walk.parents[node] = parent
   }
 
-  function snapshot(kind: StepKind, label: string, note: string, frontier: readonly FrontierEntry[]): void {
-    const metrics = traceMetrics(walk.settled.length, graph.nodes.length, frontier.length, walk.examined)
-    record({ kind, label, note, metrics, frame: frameOf(walk, frontier) })
-  }
-
-  function finish(algorithm: string): void {
-    walk.current = null
-    walk.activeEdge = null
-    snapshot('done', 'Selesai', reachSummary(algorithm, start, walk.settled.length, graph.nodes.length), [])
-  }
-
-  return { steps, distance, isSettled, focus, examine, improve, snapshot, finish }
+  return { distance, isSettled, focus, examine, improve }
 }
 
 interface Walk {
@@ -85,16 +92,23 @@ function frameOf(walk: Walk, frontier: readonly FrontierEntry[]): GraphFrame {
   }
 }
 
-function traceMetrics(settled: number, total: number, frontier: number, examined: number) {
+function traceMetrics({ settled, examined }: Walk, total: number, frontier: number) {
   return [
-    { label: 'Dijelajahi', value: `${settled}/${total}` },
+    { label: 'Dijelajahi', value: `${settled.length}/${total}` },
     { label: 'Frontier', value: String(frontier) },
     { label: 'Sisi diperiksa', value: String(examined) },
   ]
 }
 
-function reachSummary(algorithm: string, start: string, reached: number, total: number): string {
+interface Reach {
+  readonly algorithm: string
+  readonly start: string
+  readonly reached: number
+  readonly total: number
+}
+
+function reachSummary({ algorithm, start, reached, total }: Reach): string {
   const unreachable = total - reached
-  const tail = unreachable > 0 ? ` ${unreachable} simpul tidak punya jalur, jadi jaraknya tetap ∞.` : ''
-  return `${algorithm} selesai: ${reached} dari ${total} simpul terjangkau dari ${start}.${tail}`
+  const tail = unreachable > 0 ? ` ${unreachable} simpul nggak punya jalur, jadi jaraknya tetap ∞.` : ''
+  return `${algorithm} selesai: ${reached} dari ${total} simpul bisa dicapai dari ${start}.${tail}`
 }

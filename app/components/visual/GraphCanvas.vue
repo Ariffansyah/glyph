@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import type { Graph, GraphEdge, GraphFrame } from '#shared/types/graph'
 import { formatDistance } from '#shared/utils/format'
-import { circleLayout, linkGeometry, STAGE_VIEWBOX } from '~/utils/geometry'
+import { circleLayout, GRAPH_BOX, linkGeometry } from '~/utils/geometry'
 import type { EdgeTone, NodeTone } from '~/utils/tones'
 import GlyphEdge from '~/components/visual/svg/GlyphEdge.vue'
 import GlyphNode from '~/components/visual/svg/GlyphNode.vue'
@@ -63,8 +63,8 @@ function edgeTone(edge: GraphEdge, draw: Draw | undefined): EdgeTone {
 
 <template>
   <figure class="flex flex-col gap-3">
-    <div class="relative mx-auto w-full max-w-xl">
-      <svg :viewBox="STAGE_VIEWBOX" class="w-full" role="img" :aria-label="`Graf dengan ${graph.nodes.length} simpul dan ${graph.edges.length} sisi`">
+    <div class="relative mx-auto w-full max-sm:-mx-4 max-sm:w-[calc(100%+2rem)] max-w-md">
+      <svg :viewBox="`${GRAPH_BOX.x} ${GRAPH_BOX.y} ${GRAPH_BOX.width} ${GRAPH_BOX.height}`" class="w-full" role="img" :aria-label="`Graf dengan ${graph.nodes.length} simpul dan ${graph.edges.length} sisi`">
         <GlyphEdge v-for="edge in edges" :key="edge.key" :geometry="edge.geometry" :tone="edge.tone" :draw="edge.draw" :label="edge.label" />
         <GlyphNode v-for="node in nodes" :key="node.id" :x="node.x" :y="node.y" :label="node.id" :tone="node.tone" :caption="node.caption" />
       </svg>

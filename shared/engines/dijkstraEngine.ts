@@ -11,7 +11,7 @@ export const dijkstraEngine: GraphEngine = (graph, start) => {
   if (!graph.nodes.includes(start)) return []
 
   const run: Run = { graph, trace: createGraphTrace(graph, start) }
-  run.trace.snapshot('init', `Mulai dari ${start}`, `dist[${start}] = 0 dan simpul lain ∞. Antrean prioritas selalu mengambil jarak sementara terkecil.`, openNodes(run))
+  run.trace.snapshot({ kind: 'init', label: `Mulai dari ${start}`, note: `dist[${start}] = 0 dan simpul lain ∞. Antrean prioritas selalu ambil jarak sementara yang paling kecil.` }, openNodes(run))
   for (let node = closestOpen(run); node !== undefined; node = closestOpen(run)) {
     settle(run, node)
   }
@@ -21,7 +21,7 @@ export const dijkstraEngine: GraphEngine = (graph, start) => {
 
 function settle(run: Run, node: string): void {
   run.trace.focus(node)
-  run.trace.snapshot('focus', `Tetapkan ${node}`, `${node} punya jarak sementara terkecil (${run.trace.distance(node)}), jadi jarak ini sudah final.`, openNodes(run))
+  run.trace.snapshot({ kind: 'focus', label: `Tetapkan ${node}`, note: `${node} jarak sementaranya paling kecil (${run.trace.distance(node)}), jadi jarak ini udah final.` }, openNodes(run))
   for (const neighbor of neighborsOf(run.graph, node).filter(({ node: next }) => !run.trace.isSettled(next))) {
     relax(run, node, neighbor)
   }
@@ -35,12 +35,12 @@ function relax(run: Run, node: string, { node: next, weight }: Neighbor): void {
   const candidate = base + weight
   const shown = `${base} + ${weight} = ${candidate}`
   if (candidate >= trace.distance(next)) {
-    trace.snapshot('skip', `Pertahankan ${next}`, `${shown} ≥ ${known}, jadi dist[${next}] tetap ${known}.`, openNodes(run))
+    trace.snapshot({ kind: 'skip', label: `Pertahankan ${next}`, note: `${shown} ≥ ${known}, jadi dist[${next}] tetap ${known}.` }, openNodes(run))
     return
   }
 
   trace.improve(next, candidate, node)
-  trace.snapshot('update', `Relaksasi ${node}→${next}`, `${shown} < ${known}, jadi dist[${next}] menjadi ${candidate} lewat ${node}.`, openNodes(run))
+  trace.snapshot({ kind: 'update', label: `Relaksasi ${node}→${next}`, note: `${shown} < ${known}, jadi dist[${next}] menjadi ${candidate} lewat ${node}.` }, openNodes(run))
 }
 
 function openNodes({ graph, trace }: Run): FrontierEntry[] {

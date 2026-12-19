@@ -13,5 +13,5 @@ defineProps<{ algorithm: GraphAlgorithm, nodes: readonly string[], frame: GraphF
     :caption="graphViews[algorithm].order"
     :entries="frame.frontier"
   />
-  <DistanceTable :nodes :frame title="Tabel jarak" :distance-label="graphViews[algorithm].distance" />
+  <DistanceTable :nodes="[...nodes].sort()" :frame title="Tabel jarak" :distance-label="graphViews[algorithm].distance" />
 </template>

@@ -1,23 +1,23 @@
 import type { AutomatonFrame, AutomatonStep, Dfa } from '../types/automaton'
-import type { StepKind } from '../types/step'
+import type { StepSnapshot } from '../types/step'
 import { createRecorder } from './recorder'
 
-type Capture = (kind: StepKind, label: string, note: string, frame: AutomatonFrame) => void
+type Capture = (step: Omit<StepSnapshot<AutomatonFrame>, 'id' | 'metrics'>) => void
 
 const VERDICTS = {
-  accepted: { kind: 'accept', label: 'Diterima', status: 'accepted', phrase: 'merupakan' },
+  accepted: { kind: 'accept', label: 'Diterima', status: 'accepted', phrase: 'termasuk' },
   rejected: { kind: 'reject', label: 'Ditolak', status: 'rejected', phrase: 'bukan' },
 } as const
 
 export function dfaEngine(dfa: Dfa, word: string): readonly AutomatonStep[] {
   const symbols = [...word]
   const { steps, record } = createRecorder<AutomatonFrame>()
-  const capture: Capture = (kind, label, note, frame) => record({ kind, label, note, frame, metrics: metricsOf(frame, symbols.length) })
+  const capture: Capture = step => record({ ...step, metrics: metricsOf(step.frame, symbols.length) })
 
-  const opening = symbols.length > 0 ? `Head berada di simbol pertama dari "${word}".` : 'String kosong (ε): langsung periksa state awal.'
-  capture('init', `Mulai di ${dfa.start}`, opening, { state: dfa.start, head: 0, transition: null, status: 'reading' })
+  const opening = symbols.length > 0 ? `Head ada di simbol pertama dari "${word}".` : 'Stringnya kosong (ε): langsung cek state awal.'
+  capture({ kind: 'init', label: `Mulai di ${dfa.start}`, note: opening, frame: { state: dfa.start, head: 0, transition: null, status: 'reading' } })
   const state = readSymbols(dfa, symbols, capture)
-  if (state !== null) concludeAt(dfa, state, symbols.length, capture)
+  if (state !== null) concludeAt(dfa, { state, head: symbols.length }, capture)
   return steps
 }
 
@@ -26,18 +26,18 @@ function readSymbols(dfa: Dfa, symbols: readonly string[], capture: Capture): st
   for (const [head, symbol] of symbols.entries()) {
     const transition = dfa.transitions.find(move => move.from === state && move.symbol === symbol)
     if (!transition) {
-      capture('reject', 'Tidak ada transisi', `δ(${state}, ${symbol}) tidak didefinisikan, jadi string ditolak.`, { state, head, transition: null, status: 'rejected' })
+      capture({ kind: 'reject', label: 'Tidak ada transisi', note: `δ(${state}, ${symbol}) nggak ada, jadi string ditolak.`, frame: { state, head, transition: null, status: 'rejected' } })
       return null
     }
     state = transition.to
-    capture('update', `Baca "${symbol}"`, `δ(${transition.from}, ${symbol}) = ${state}. Head maju ke simbol berikutnya.`, { state, head: head + 1, transition, status: 'reading' })
+    capture({ kind: 'update', label: `Baca "${symbol}"`, note: `δ(${transition.from}, ${symbol}) = ${state}. Head maju ke simbol berikutnya.`, frame: { state, head: head + 1, transition, status: 'reading' } })
   }
   return state
 }
 
-function concludeAt(dfa: Dfa, state: string, head: number, capture: Capture): void {
+function concludeAt(dfa: Dfa, { state, head }: Pick<AutomatonFrame, 'state' | 'head'>, capture: Capture): void {
   const verdict = dfa.accepting.includes(state) ? VERDICTS.accepted : VERDICTS.rejected
-  capture(verdict.kind, verdict.label, `Input habis di ${state}, yang ${verdict.phrase} state penerima.`, { state, head, transition: null, status: verdict.status })
+  capture({ kind: verdict.kind, label: verdict.label, note: `Input habis di ${state}, yang ${verdict.phrase} state penerima.`, frame: { state, head, transition: null, status: verdict.status } })
 }
 
 function metricsOf(frame: AutomatonFrame, length: number) {

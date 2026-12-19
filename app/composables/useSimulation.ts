@@ -33,15 +33,5 @@ export function useSimulation<TFrame>(steps: Readonly<Ref<readonly StepSnapshot<
 
   watch(steps, () => seek(0))
 
-  return {
-    index,
-    speed,
-    current,
-    playing: timer.running,
-    seek,
-    toggle,
-    forward: () => seek(index.value + 1),
-    back: () => seek(index.value - 1),
-    reset: () => seek(0),
-  }
+  return { index, speed, current, playing: timer.running, seek, toggle }
 }

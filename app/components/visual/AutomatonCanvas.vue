@@ -46,7 +46,7 @@ function isActive(link: TransitionLink): boolean {
 
 <template>
   <figure class="flex flex-col gap-3">
-    <div class="relative mx-auto w-full max-w-xl">
+    <div class="relative mx-auto w-full max-sm:-mx-4 max-sm:w-[calc(100%+2rem)] max-w-xl">
       <svg :viewBox="STAGE_VIEWBOX" class="w-full" role="img" :aria-label="`DFA dengan ${dfa.states.length} state dan ${dfa.transitions.length} transisi`">
         <GlyphEdge
           v-for="link in links"
